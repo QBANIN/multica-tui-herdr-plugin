@@ -1,8 +1,8 @@
-# Example: add to your Herdr config (e.g. ~/.config/herdr/config.toml).
-# `command` is the qualified plugin action id: <plugin id>.<action id>.
-# Prefix is Ctrl+B by default, so this is Ctrl+B then M.
+# Example: override the default keybinding in your Herdr config
+# (e.g. ~/.config/herdr/config.toml). The plugin ships `prefix+m` in
+# herdr-plugin.toml; this only shows how to rebind it.
 [[keys.command]]
 key = "prefix+m"
 type = "plugin_action"
-command = "multica-tui.open"
+command = "qbanin.multica-tui.open"
 description = "Open Multica TUI"
