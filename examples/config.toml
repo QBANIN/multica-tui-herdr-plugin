@@ -1,0 +1,8 @@
+# Example: add to your Herdr config (e.g. ~/.config/herdr/config.toml).
+# `command` is the qualified plugin action id: <plugin id>.<action id>.
+# Prefix is Ctrl+B by default, so this is Ctrl+B then M.
+[[keys.command]]
+key = "prefix+m"
+type = "plugin_action"
+command = "multica-tui.open"
+description = "Open Multica TUI"

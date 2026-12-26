@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install shellcheck
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck
+      - name: Shellcheck
+        run: shellcheck open.sh tests/open_test.sh
+      - name: Test open.sh (stub herdr)
+        run: sh tests/open_test.sh
+      - name: Validate manifest and example config
+        run: python3 tests/validate_manifest.py
