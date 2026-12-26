@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate herdr-plugin.toml against the Herdr 0.9.5 manifest contract."""
+"""Validate herdr-plugin.toml against the Herdr 0.7.0 (placeholder) manifest contract."""
 import pathlib
 import sys
 import tomllib
@@ -16,7 +16,7 @@ def check(cond, msg):
 check(m.get("id") == "qbanin.multica-tui", "id must be qbanin.multica-tui")
 check(m.get("name"), "name required")
 check(m.get("version"), "version required")
-check(m.get("min_herdr_version") == "0.9.5", "min_herdr_version must be 0.9.5")
+check(m.get("min_herdr_version") == "0.7.0", "min_herdr_version must be 0.7.0 placeholder until PoC confirms it")
 check("linux" in m.get("platforms", []), "linux platform required")
 check(len(m.get("actions", [])) == 1, "exactly one action expected")
 a = m["actions"][0]
@@ -34,11 +34,11 @@ check(kb[0].get("type") == "plugin_action", "example bind type must be plugin_ac
 check(kb[0].get("command") == "qbanin.multica-tui.open", "example bind must use qualified id qbanin.multica-tui.open")
 check(kb[0].get("key"), "example bind needs a key")
 
-print("validate_manifest: ok")
-
 # Default keybinding ships in the manifest (PRIV-244).
 keys = m.get("keys", {}).get("command", [])
 check(len(keys) == 1, "manifest must bind exactly one default key")
 check(keys[0].get("key") == "prefix+m", "default key must be prefix+m")
 check(keys[0].get("type") == "plugin_action", "default bind type must be plugin_action")
 check(keys[0].get("command") == "qbanin.multica-tui.open", "default bind must use qbanin.multica-tui.open")
+
+print("validate_manifest: ok")

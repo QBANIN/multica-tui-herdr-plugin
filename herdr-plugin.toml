@@ -1,7 +1,9 @@
 id = "qbanin.multica-tui"
 name = "Multica TUI"
 version = "0.1.0"
-min_herdr_version = "0.9.5"
+# Placeholder from PRIV-244: confirm at PoC the oldest Herdr with working
+# [[keys.command]] + plugin_action, then replace this value.
+min_herdr_version = "0.7.0"
 description = "Open the Multica TUI (multicatui) in a Herdr pane"
 platforms = ["linux", "macos"]
 

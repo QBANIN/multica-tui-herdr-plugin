@@ -4,7 +4,8 @@ A [Herdr](https://herdr.dev) plugin that opens [`multicatui`](https://github.com
 (the Multica TUI client) in a new pane split to the right of the current one,
 without stealing focus. No Go code, no changes to the `multicatui` binary.
 
-Requires Herdr **0.9.5+**.
+Requires Herdr **0.7.0+** — placeholder from the spec; confirm the oldest
+working version at PoC (see checklist below) and update `min_herdr_version`.
 
 ## Requirements
 
@@ -18,6 +19,8 @@ Requires Herdr **0.9.5+**.
 ```sh
 herdr plugin install --ref v0.1.0 QBANIN/multica-tui-herdr-plugin --yes
 ```
+
+Tag `v0.1.0` is created at release; until then use `--ref main` or `herdr plugin link`.
 
 For local development, link the working tree instead:
 

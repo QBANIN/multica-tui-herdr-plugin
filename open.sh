@@ -22,10 +22,14 @@ fi
 # Deduplication: if a pane already runs multicatui, focus it instead of
 # splitting a second one.
 pane_list=$("$herdr_bin" pane list 2>/dev/null || true)
+if [ -z "$pane_list" ]; then
+	echo "warning: 'herdr pane list' failed or empty; skipping dedup" >&2
+fi
 for pane_id in $(printf '%s' "$pane_list" | jq -r '.result.panes[]?.pane_id // empty' 2>/dev/null); do
 	info=$("$herdr_bin" pane process-info --pane "$pane_id" 2>/dev/null || true)
-	# Match the binary name anywhere in the (shape-tolerant) process info.
-	if printf '%s' "$info" | jq -r '.result // . | tostring' 2>/dev/null | grep -qw multicatui; then
+	# Match only the foreground process, not any word in process info.
+	fg=$(printf '%s' "$info" | jq -r '.result.process_info.foreground // .result.foreground // empty' 2>/dev/null)
+	if [ "$fg" = multicatui ]; then
 		"$herdr_bin" pane focus "$pane_id"
 		exit 0
 	fi
