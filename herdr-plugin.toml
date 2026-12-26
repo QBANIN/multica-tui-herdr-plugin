@@ -1,15 +1,21 @@
-id = "multica-tui"
+id = "qbanin.multica-tui"
 name = "Multica TUI"
 version = "0.1.0"
 min_herdr_version = "0.9.5"
-description = "Open multicatui (Multica TUI) in a new Herdr pane without stealing focus"
+description = "Open the Multica TUI (multicatui) in a Herdr pane"
 platforms = ["linux", "macos"]
 
 # `command` is an argv array; Herdr does not run it through a shell.
-# open.sh splits the current pane to the right (--no-focus) and runs
-# `multicatui` in the new pane via `herdr pane run`.
+# open.sh deduplicates (focus an existing multicatui pane), splits right
+# with --no-focus, and runs `multicatui` in the new pane via `herdr pane run`.
 [[actions]]
 id = "open"
 title = "Open Multica TUI"
 contexts = ["workspace"]
 command = ["sh", "open.sh"]
+
+[[keys.command]]
+key = "prefix+m"
+type = "plugin_action"
+command = "qbanin.multica-tui.open"
+description = "Open Multica TUI"
